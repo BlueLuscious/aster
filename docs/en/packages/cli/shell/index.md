@@ -108,6 +108,8 @@ aster export icon <identity> [--catalogue <provider>] [render-options] --json
 aster export collection <identity> [--catalogue <provider>] [render-options] --json
 aster review icon <identity> [--catalogue <provider>] [--output <root>] [--replace]
 aster review collection <identity> [--catalogue <provider>] [--output <root>] [--replace]
+aster review icon <identity> [--catalogue <provider>] --json
+aster review collection <identity> [--catalogue <provider>] --json
 aster help [export|help|list|review|search|show|version]
 aster version [--deps] [--location] [--json]
 aster version cli [--deps] [--location] [--json]

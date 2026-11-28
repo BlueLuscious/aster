@@ -81,6 +81,7 @@ test("serialises byte-identical self-contained icon evidence", async () => {
   assert.match(first, /<header class="review-header">/u);
   assert.match(first, /<main class="review-main">/u);
   assert.match(first, /Representative palettes/u);
+  assert.match(first, /<h3>Size ladder<\/h3>\n<div class="review-size-ladder">/u);
   assert.match(first, /16 px[\s\S]*24 px[\s\S]*32 px[\s\S]*48 px/u);
   assert.match(first, /Regular comparison grid/u);
   assert.match(first, /No safe-area profile is retained/u);
@@ -88,7 +89,7 @@ test("serialises byte-identical self-contained icon evidence", async () => {
   assert.doesNotMatch(first, /<script|<link|<img|@import|url\(/u);
 
   const digest = createHash("sha256").update(first).digest("hex");
-  assert.equal(digest, "cd25a7cad77983b925dd008b796ff4f556e06abccc0c9eb3a1d900a3dc4d89e6");
+  assert.equal(digest, "abf9f7e80d06be21d82d064e7e1083fa28479da65fe798163c629ba3ceb28247");
 });
 
 test("serialises collections in canonical navigable order", async () => {
@@ -128,6 +129,51 @@ test("serialises collections in canonical navigable order", async () => {
   assert.match(html, /id="contact-sheet"/u);
   assert.match(html, /id="icon-details"/u);
   assert.match(html, /aria-label="Review sections"/u);
+});
+
+test("keeps article and heading IDs distinct for variants ending in heading", async () => {
+  const outlineHeading = Icon.define({
+    ...goldenIcon,
+    identity: { ...goldenIcon.identity, variant: "outline-heading" },
+    metadata: { ...goldenIcon.metadata, displayName: "Golden Outline Heading" },
+  });
+  const collection = Collection.define({
+    identity: { namespace: "testing", name: "heading-variants" },
+    icons: { golden: { outline: goldenIcon, outlineHeading } },
+    metadata: { displayName: "Heading Variants" },
+  });
+  const provider = createCatalogueProvider("testing", {
+    icons: collection.members.map((definition) => ({
+      definition,
+      memberships: [collection.identity],
+    })),
+    collections: [{ definition: collection }],
+  });
+  const html = new ReviewDocumentSerialiser().serialise(
+    await plan("collection", "testing/heading-variants", [provider]),
+  );
+
+  const ids = [...html.matchAll(/\sid="([^"]+)"/gu)].map(([, id]) => id);
+  assert.equal(new Set(ids).size, ids.length, "Expected each HTML ID to occur once");
+
+  const links = [...html.matchAll(/<a class="review-contact-card" href="#([^"]+)"/gu)]
+    .map(([, target]) => target);
+  assert.deepEqual(links, [
+    "icon-testing%2Fgolden%40outline",
+    "icon-testing%2Fgolden%40outline-heading",
+  ]);
+
+  const articles = [...html.matchAll(
+    /<article class="review-panel" id="([^"]+)" aria-labelledby="([^"]+)">\n<h3 id="([^"]+)">([^<]+)<\/h3>/gu,
+  )];
+  assert.deepEqual(articles.map(([, id]) => id), links);
+  assert.deepEqual(articles.map(([, , , , title]) => title), [
+    goldenIcon.metadata.displayName,
+    outlineHeading.metadata.displayName,
+  ]);
+  for (const [, , labelledBy, headingId] of articles) {
+    assert.equal(labelledBy, headingId);
+  }
 });
 
 test("escapes hostile authored text and explicit attribute contexts", async () => {
