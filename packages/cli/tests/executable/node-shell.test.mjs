@@ -6,6 +6,7 @@ import {
   mkdtempSync,
   openSync,
   readFileSync,
+  readdirSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -165,6 +166,10 @@ test("exposes version and review help through the standalone parser", () => {
     assert.match(result.stdout, new RegExp(`^Aster commands:\\n  ${command}:`, "u"));
     if (command === "version") {
       assert.match(result.stdout, /aster version cli \[--deps\] \[--location\]/u);
+    } else {
+      const usage = result.stdout.split("\n");
+      assert.ok(usage.includes("    aster review icon <identity> [--catalogue <provider>] --json"));
+      assert.ok(usage.includes("    aster review collection <identity> [--catalogue <provider>] --json"));
     }
   }
 });
@@ -548,12 +553,21 @@ test("publishes static reviews to default and explicit output roots", () => {
   const root = mkdtempSync(join(tmpdir(), "aster-cli-shell-review-"));
 
   try {
-    const planned = run([
-      "review",
-      "icon",
-      representativeIdentity,
-      "--json",
-    ], { cwd: root });
+    for (const [subject, identity] of [
+      ["icon", representativeIdentity],
+      ["collection", representativeCollectionIdentity],
+    ]) {
+      const planned = run(["review", subject, identity, "--json"], { cwd: root });
+      assert.equal(planned.status, 0);
+      assert.equal(planned.stderr, "");
+      const result = JSON.parse(planned.stdout);
+      assert.equal(result.ok, true);
+      assert.equal(result.payload.kind, "review");
+      assert.equal(result.payload.plan.target, "html");
+      assert.equal(result.payload.plan.document.kind, subject);
+    }
+    assert.deepEqual(readdirSync(root), []);
+
     const published = run([
       "review",
       "collection",
@@ -561,14 +575,6 @@ test("publishes static reviews to default and explicit output roots", () => {
       "--output",
       "review-site",
     ], { cwd: root });
-
-    assert.equal(planned.status, 0);
-    assert.equal(planned.stderr, "");
-    const result = JSON.parse(planned.stdout);
-    assert.equal(result.ok, true);
-    assert.equal(result.payload.kind, "review");
-    assert.equal(result.payload.plan.target, "html");
-    assert.equal(result.payload.plan.document.kind, "icon");
 
     const defaulted = run([
       "review",

@@ -43,6 +43,8 @@ export const asterCommandDescriptors = Object.freeze({
     usage: Object.freeze([
       "review icon <identity> [--catalogue <provider>] [--output <root>] [--replace]",
       "review collection <identity> [--catalogue <provider>] [--output <root>] [--replace]",
+      "review icon <identity> [--catalogue <provider>] --json",
+      "review collection <identity> [--catalogue <provider>] --json",
     ]),
   }),
   /** @description Help metadata for catalogue search. */

@@ -140,12 +140,16 @@ export class ReviewDocumentSerialiser {
 
   /**
    * @description Serialises complete visual and technical evidence for one icon.
+   * @remarks Article and heading IDs use disjoint prefixes because variant names can end in `-heading`.
    * @param icon - Complete icon review evidence.
    * @param headingLevel - Semantic heading level for this context.
    * @returns Deterministic icon detail section.
    */
   #iconSection(icon: AsterReviewIconEvidence, headingLevel: 2 | 3): string {
     const identity = this.#identities.icon(icon.identity);
+    const anchor = this.#anchor(identity);
+    const articleId = this.#html.attribute(anchor);
+    const headingId = this.#html.attribute(`heading-${anchor}`);
     const heading = `h${headingLevel}`;
     const detailHeading = headingLevel === 2 ? "h3" : "h4";
     const viewBox = `${icon.viewBox.minX} ${icon.viewBox.minY} ${icon.viewBox.width} ${icon.viewBox.height}`;
@@ -163,8 +167,8 @@ export class ReviewDocumentSerialiser {
       : icon.memberships.map((membership) => this.#identities.collection(membership)).join(", ");
 
     return [
-      `<article class="review-panel" id="${this.#html.attribute(this.#anchor(identity))}" aria-labelledby="${this.#html.attribute(this.#anchor(identity))}-heading">`,
-      `<${heading} id="${this.#html.attribute(this.#anchor(identity))}-heading">${this.#html.text(icon.metadata.displayName)}</${heading}>`,
+      `<article class="review-panel" id="${articleId}" aria-labelledby="${headingId}">`,
+      `<${heading} id="${headingId}">${this.#html.text(icon.metadata.displayName)}</${heading}>`,
       `<p><span class="review-badge">${this.#html.text(identity)}</span></p>`,
       '<dl class="review-summary">',
       this.#datum("Identity", identity),
@@ -183,7 +187,7 @@ export class ReviewDocumentSerialiser {
       `<${detailHeading}>Representative palettes</${detailHeading}>`,
       `<div class="review-palettes">${reviewDocumentPresentation.palettes.map((palette) => `<figure class="review-swatch"><div class="review-canvas ${palette.className}">${icon.markup}</div><figcaption>${this.#html.text(palette.label)}: <code>${this.#html.text(palette.foreground)}</code> on <code>${this.#html.text(palette.background)}</code></figcaption></figure>`).join("")}</div>`,
       `<${detailHeading}>Size ladder</${detailHeading}>`,
-      `<div class="review-size-ladder" aria-label="Icon at representative pixel sizes">${reviewDocumentPresentation.sizes.map((size) => `<div class="review-size-sample review-size-${size}">${icon.markup}<span>${size} px</span></div>`).join("")}</div>`,
+      `<div class="review-size-ladder">${reviewDocumentPresentation.sizes.map((size) => `<div class="review-size-sample review-size-${size}">${icon.markup}<span>${size} px</span></div>`).join("")}</div>`,
       `<${detailHeading}>Guides</${detailHeading}>`,
       '<div class="review-guides">',
       `<figure class="review-swatch"><div class="review-canvas review-guide-grid">${icon.markup}</div><figcaption>Regular comparison grid</figcaption></figure>`,
