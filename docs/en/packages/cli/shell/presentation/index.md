@@ -46,8 +46,11 @@ nested `Variants:` sequence. It does not invent family-level display names or ic
 
 ```text
 Glyphs:
-  aster/camera [aster] (1 variant)
+  aster/camera [aster] (4 variants)
     Variants:
+      beaded
+      dotted
+      filled
       outline
 ```
 
