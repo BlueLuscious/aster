@@ -6,7 +6,6 @@ export interface IconPoint {
    * @description Horizontal coordinate.
    */
   readonly x: number;
-
   /**
    * @description Vertical coordinate.
    */

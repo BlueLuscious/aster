@@ -9,7 +9,6 @@ export type TSvgTechnicalValidation = {
    * @description Blocking technical and syntax diagnostics in semantic encounter order.
    */
   readonly diagnostics: readonly SourceDiagnostic[];
-
   /**
    * @description Safely computed facts available even when unrelated source values are invalid.
    */

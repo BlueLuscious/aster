@@ -10,22 +10,18 @@ export type TParsedExportCommandInvocation = Readonly<{
    * @description Export-command discriminator.
    */
   command: typeof asterCommandNames.export;
-
   /**
    * @description Exact icon or collection export subject accepted by the parser.
    */
   subject: AsterExportSubjectType;
-
   /**
    * @description Candidate portable identity delegated to the command boundary.
    */
   identity: string;
-
   /**
    * @description Optional provider filter delegated to the command boundary.
    */
   catalogue?: string;
-
   /**
    * @description Render tokens without shell-owned output or provider selection.
    */

@@ -13,12 +13,10 @@ export interface CollectionDefinitionInput<
    * @description Stable collection identity independent of its members.
    */
   readonly identity: CollectionIdentity;
-
   /**
    * @description Sole authored alias and membership authority in deterministic property order.
    */
   readonly icons: TIconMap;
-
   /**
    * @description Collection-owned descriptive and redistribution metadata.
    */

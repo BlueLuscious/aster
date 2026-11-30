@@ -14,22 +14,18 @@ export interface IconImportDraft {
    * @description Portable identity assigned independently from source content.
    */
   readonly identity: IconIdentity;
-
   /**
    * @description Validated portable coordinate system.
    */
   readonly viewBox: IconViewBox;
-
   /**
    * @description Accepted geometry in deterministic paint order.
    */
   readonly nodes: readonly IconNodeType[];
-
   /**
    * @description Technical review facts independent from collection policy.
    */
   readonly metrics: IconImportMetrics;
-
   /**
    * @description Acquired source responsible for this draft.
    */

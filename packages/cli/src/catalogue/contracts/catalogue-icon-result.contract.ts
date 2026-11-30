@@ -13,22 +13,18 @@ export interface CatalogueIconResult {
    * @description Discriminator for a portable icon result.
    */
   readonly kind: typeof catalogueResultKinds.icon;
-
   /**
    * @description Provider that supplied the accepted icon record.
    */
   readonly catalogue: string;
-
   /**
    * @description Stable portable icon identity.
    */
   readonly identity: IconIdentity;
-
   /**
    * @description Lightweight portable metadata retained by accepted discovery.
    */
   readonly metadata: CatalogueIconMetadata;
-
   /**
    * @description Independent collections containing the icon in this provider.
    */

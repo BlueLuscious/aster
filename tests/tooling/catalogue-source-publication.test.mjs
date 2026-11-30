@@ -73,6 +73,7 @@ test("optional reads tolerate only ENOENT and preserve every other failure", asy
     await t.test(failure.message ?? "non-Error rejection", async () => {
       class FailingFileSystem extends NodeCatalogueSourceFileSystem {
         async exists() { assert.fail("Optional reads must not precheck existence"); }
+
         async readText() { throw failure; }
       }
       const subject = new FailingFileSystem();
@@ -97,11 +98,14 @@ test("compares generated contents directly without per-file existence checks or 
       assert.ok(!outputs.some((entry) => entry.path === path), "Only directory traversal may precheck existence");
       return super.exists(path);
     }
+
     async readTextIfPresent(path) {
       readPaths.push(path);
       return super.readTextIfPresent(path);
     }
+
     async writeText() { assert.fail("Matching contents must not be rewritten"); }
+
     async replaceDirectory() { assert.fail("Matching directories must not be republished"); }
   }
   const result = await synchroniser(root, {
@@ -175,7 +179,9 @@ test("compares every publication group before writing any changed output", async
       }
       return super.readText(path);
     }
+
     async writeText() { assert.fail("No output may be written before all comparisons finish"); }
+
     async replaceDirectory() { assert.fail("No directory may be replaced before all comparisons finish"); }
   }
   await assert.rejects(synchroniser(root, {
@@ -237,6 +243,7 @@ test("does not rewrite either lifecycle when all expected files already match", 
   await synchroniser(root, { facades }).synchronise(root, false);
   class ReadOnlyFileSystem extends NodeCatalogueSourceFileSystem {
     async writeText() { assert.fail("Unchanged files must not be rewritten"); }
+
     async replaceDirectory() { assert.fail("Unchanged directories must not be replaced"); }
   }
   const result = await synchroniser(root, { facades, fileSystem: new ReadOnlyFileSystem() }).synchronise(root, false);
@@ -252,6 +259,7 @@ test("reports and repairs independent file publication after a later write failu
       }
       return super.writeText(path, content);
     }
+
     async replaceDirectory() { assert.fail("Directory publication follows all fixed files"); }
   }
   const facades = [output(root, leafPath)];

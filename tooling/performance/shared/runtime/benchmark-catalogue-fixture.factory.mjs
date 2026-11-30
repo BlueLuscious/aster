@@ -351,6 +351,7 @@ export class BenchmarkCatalogueFixtureFactory {
       "variant" in identity ? identity.variant : null,
     ]);
   }
+
   /**
    * @description Creates one deeply immutable benchmark catalogue through public Core APIs.
    * @returns {import("../contracts/internal/benchmark-catalogue-fixture.contract.mjs").IBenchmarkCatalogueFixture} Stable synthetic catalogue values.

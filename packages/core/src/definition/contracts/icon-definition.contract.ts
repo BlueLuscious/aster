@@ -11,17 +11,14 @@ export interface IconDefinition {
    * @description Stable glyph identity and required explicit treatment.
    */
   readonly identity: IconIdentity;
-
   /**
    * @description Logical coordinate system used by every geometry node.
    */
   readonly viewBox: IconViewBox;
-
   /**
    * @description Non-empty geometry sequence in deterministic paint order.
    */
   readonly nodes: readonly IconNodeType[];
-
   /**
    * @description Resolved metadata required by runtime and redistribution consumers.
    */

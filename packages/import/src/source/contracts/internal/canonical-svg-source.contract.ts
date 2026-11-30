@@ -10,7 +10,6 @@ export interface ICanonicalSvgSource extends ICanonicalTextSource {
    * @description Discriminator for canonical SVG artwork.
    */
   readonly kind: typeof iconImportFormats.svg;
-
   /**
    * @description Identity established independently from SVG document contents.
    */

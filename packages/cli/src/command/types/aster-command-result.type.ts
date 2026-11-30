@@ -12,12 +12,10 @@ export type AsterCommandResultType<Payload extends object = AsterCommandPayloadT
        * @description Discriminator for successful execution.
        */
       ok: true;
-
       /**
        * @description Command that produced the payload.
        */
       command: AsterCommandNameType;
-
       /**
        * @description Immutable command-specific serialisable value.
        */
@@ -28,12 +26,10 @@ export type AsterCommandResultType<Payload extends object = AsterCommandPayloadT
        * @description Discriminator for expected or sanitised failed execution.
        */
       ok: false;
-
       /**
        * @description Requested command when one could be identified.
        */
       command?: AsterCommandNameType;
-
       /**
        * @description Stable evidence explaining the failure.
        */

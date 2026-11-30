@@ -8,7 +8,6 @@ export interface IconModuleEmissionRequest {
    * @description Complete portable definition to serialise.
    */
   readonly definition: IconDefinition;
-
   /**
    * @description Non-empty canonical logical sources informing the definition.
    */

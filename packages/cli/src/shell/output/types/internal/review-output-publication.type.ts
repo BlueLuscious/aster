@@ -6,7 +6,6 @@ export type TReviewOutputPublication = Readonly<{
    * @description Absolute committed review root.
    */
   targetRoot: string;
-
   /**
    * @description Whether one previously owned review was replaced.
    */

@@ -10,22 +10,18 @@ export interface AsterExportPlan {
    * @description Target renderer used to produce every retained artefact.
    */
   readonly target: typeof exportTargets.svg;
-
   /**
    * @description Portable value family selected by the command.
    */
   readonly subject: AsterExportSubjectType;
-
   /**
    * @description Exact catalogue provider that supplied the selected definitions.
    */
   readonly catalogue: string;
-
   /**
    * @description Canonical textual identity selected by the command.
    */
   readonly identity: string;
-
   /**
    * @description Canonically ordered complete artefacts produced atomically by planning.
    */

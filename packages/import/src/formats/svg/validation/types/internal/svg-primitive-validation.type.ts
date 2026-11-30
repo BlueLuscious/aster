@@ -8,7 +8,6 @@ export type TSvgPrimitiveValidation = {
    * @description Blocking primitive diagnostics.
    */
   readonly diagnostics: readonly SourceDiagnostic[];
-
   /**
    * @description Explicit path-command count contributed by the primitive.
    */

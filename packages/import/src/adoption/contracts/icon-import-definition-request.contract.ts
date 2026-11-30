@@ -9,7 +9,6 @@ export interface IconImportDefinitionRequest {
    * @description Accepted metadata-free geometry draft.
    */
   readonly draft: IconImportDraft;
-
   /**
    * @description Complete host-reviewed portable metadata.
    */

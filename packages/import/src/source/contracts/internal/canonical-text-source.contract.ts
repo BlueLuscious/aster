@@ -8,7 +8,6 @@ export interface ICanonicalTextSource {
    * @description Canonical host-supplied logical identifier using `/` separators.
    */
   readonly sourceId: string;
-
   /**
    * @description Exact decoded source content without newline normalisation.
    */

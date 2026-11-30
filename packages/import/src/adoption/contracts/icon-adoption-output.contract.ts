@@ -10,12 +10,10 @@ export interface IconAdoptionOutput {
    * @description Metadata-free evidence produced from the acquired source.
    */
   readonly draft: IconImportDraft;
-
   /**
    * @description Complete immutable portable definition.
    */
   readonly definition: IconDefinition;
-
   /**
    * @description Editable canonical TypeScript hand-off.
    */

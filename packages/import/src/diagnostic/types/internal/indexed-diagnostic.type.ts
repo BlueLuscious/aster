@@ -8,7 +8,6 @@ export type TIndexedDiagnostic = {
    * @description Canonical diagnostic retained for aggregation.
    */
   readonly diagnostic: SourceDiagnostic;
-
   /**
    * @description Zero-based semantic encounter order used as the final stable tie-breaker.
    */

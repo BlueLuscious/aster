@@ -6,7 +6,6 @@ import type { AsterCliLocationStatusType } from "../types/aster-cli-location-sta
 export interface AsterCliLocationEvidence {
   /** @description Absolute path of the executed CLI entrypoint module. */
   readonly entrypoint: string;
-
   /** @description Comparison with the current project's direct CLI, when possible. */
   readonly projectCli: AsterCliLocationStatusType;
 }

@@ -9,17 +9,14 @@ export interface IconPresentationPolicy {
    * @description Portable presentation applied before node-specific values.
    */
   readonly defaults: IconPresentation;
-
   /**
    * @description Closed, duplicate-free sequence of capabilities callers may override.
    */
   readonly overrides: readonly IconPresentationOverrideType[];
-
   /**
    * @description Optional positive default square viewport size in logical units.
    */
   readonly defaultSize?: number;
-
   /**
    * @description Optional positive curator-approved minimum square viewport size.
    */

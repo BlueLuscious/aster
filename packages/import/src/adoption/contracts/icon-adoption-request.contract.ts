@@ -9,7 +9,6 @@ export interface IconAdoptionRequest {
    * @description Explicit format-discriminated source supplied by the host.
    */
   readonly source: IconImportSourceType;
-
   /**
    * @description Complete host-reviewed portable metadata.
    */

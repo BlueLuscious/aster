@@ -8,7 +8,6 @@ export interface SourceSpan {
    * @description Inclusive source position.
    */
   readonly start: SourcePosition;
-
   /**
    * @description Exclusive source position.
    */

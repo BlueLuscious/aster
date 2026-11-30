@@ -10,7 +10,6 @@ export interface IconPathNode extends IconPresentation {
    * @description Discriminator identifying path geometry.
    */
   readonly kind: typeof iconNodeKinds.path;
-
   /**
    * @description Ordered non-empty sequence of canonical absolute path commands.
    * @remarks Every contour starts with a move, contains at least one drawing command and may end

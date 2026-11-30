@@ -19,7 +19,6 @@ export interface CollectionDefinition<
       readonly [Variant in keyof NonNullable<TIconMap[Alias]>]: IconDefinition;
     };
   };
-
   /**
    * @description Ordered unique icon definitions derived from the alias map.
    */

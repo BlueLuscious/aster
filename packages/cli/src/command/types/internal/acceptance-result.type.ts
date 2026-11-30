@@ -10,7 +10,6 @@ export type TAcceptanceResult<Value> =
        * @description Discriminator for accepted boundary input.
        */
       accepted: true;
-
       /**
        * @description Canonical immutable accepted value.
        */
@@ -21,7 +20,6 @@ export type TAcceptanceResult<Value> =
        * @description Discriminator for rejected boundary input.
        */
       accepted: false;
-
       /**
        * @description Stable structured reason for rejection.
        */

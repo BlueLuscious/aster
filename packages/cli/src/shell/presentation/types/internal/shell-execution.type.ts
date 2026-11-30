@@ -6,12 +6,10 @@ export type TShellExecution = Readonly<{
    * @description Exact standard-output text, including any final newline.
    */
   stdout: string;
-
   /**
    * @description Exact standard-error text, including any final newline.
    */
   stderr: string;
-
   /**
    * @description Process exit status selected from the documented shell policy.
    */

@@ -9,13 +9,10 @@ import type { CatalogueIconResult } from "./catalogue-icon-result.contract.js";
 export interface CatalogueGlyphResult {
   /** @description Discriminator for a glyph result. */
   readonly kind: typeof catalogueResultKinds.glyph;
-
   /** @description Provider supplying every treatment in this family. */
   readonly catalogue: string;
-
   /** @description Complete namespace/name identity without a treatment. */
   readonly identity: IconGlyphIdentity;
-
   /** @description Canonically ordered concrete results retaining their metadata and memberships. */
   readonly variants: readonly CatalogueIconResult[];
 }

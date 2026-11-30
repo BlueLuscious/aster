@@ -4,7 +4,6 @@
 export interface AsterInstalledPackageVersion {
   /** @description Exact published public package identity. */
   readonly name: string;
-
   /** @description Version declared by the installed package manifest. */
   readonly version: string;
 }
