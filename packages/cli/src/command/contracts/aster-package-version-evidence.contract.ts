@@ -7,7 +7,6 @@ import type { AsterInstalledPackageVersion } from "./aster-installed-package-ver
 export interface AsterPackageVersionEvidence {
   /** @description Project or executed-CLI installation that supplied the versions. */
   readonly source: AsterPackageVersionSourceType;
-
   /** @description Accepted installed package records from that source only. */
   readonly packages: readonly AsterInstalledPackageVersion[];
 }

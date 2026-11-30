@@ -46,6 +46,17 @@ unreviewed local modifications or bytes produced before final promotion. Repacki
 hashes and archive review. Reused published dependencies retain their original approved source
 and hash; they do not become artefacts of the new commit.
 
+## Packaged README links
+
+The packaged Core, Icons, SVG and CLI READMEs use absolute URLs to Aster's `master` for guides
+outside the package archives. This is an approved exception to
+[Garden's relative-link rule](https://github.com/BlueLuscious/garden/blob/master/docs/en/project-rules.md#cross-project-links).
+The guides do not ship with the READMEs, so the links need to resolve without a checkout or
+renderer-specific rewriting.
+
+The exception does not extend to other repository navigation. Reassess it if the guides start
+shipping with the packages or the packaging process starts generating separate README content.
+
 ## Prepare the archives
 
 Finalise current guides, packaged READMEs, migration instructions and executable examples before

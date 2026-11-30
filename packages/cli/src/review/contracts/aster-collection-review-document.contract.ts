@@ -13,17 +13,14 @@ export interface AsterCollectionReviewDocument {
    * @description Discriminator for one collection review document.
    */
   readonly kind: typeof reviewSubjects.collection;
-
   /**
    * @description Stable portable collection identity.
    */
   readonly identity: CollectionIdentity;
-
   /**
    * @description Complete accepted portable collection metadata.
    */
   readonly metadata: CollectionMetadata;
-
   /**
    * @description Canonically ordered complete member evidence.
    */

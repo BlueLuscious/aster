@@ -10,7 +10,6 @@ export interface IconPolylineNode extends IconPresentation {
    * @description Discriminator identifying polyline geometry.
    */
   readonly kind: typeof iconNodeKinds.polyline;
-
   /**
    * @description Ordered sequence containing at least two finite coordinate pairs.
    */

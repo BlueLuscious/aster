@@ -14,6 +14,7 @@ const generatedHeader = [
   "// Canonical definition modules are the source of truth. Do not edit manually.",
   "",
 ].join("\n");
+
 function pascalCase(slug) {
   return slug
     .split("-")

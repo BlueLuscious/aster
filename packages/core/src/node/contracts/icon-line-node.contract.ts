@@ -9,22 +9,18 @@ export interface IconLineNode extends IconPresentation {
    * @description Discriminator identifying line geometry.
    */
   readonly kind: typeof iconNodeKinds.line;
-
   /**
    * @description Finite horizontal start coordinate.
    */
   readonly x1: number;
-
   /**
    * @description Finite vertical start coordinate.
    */
   readonly y1: number;
-
   /**
    * @description Finite horizontal end coordinate.
    */
   readonly x2: number;
-
   /**
    * @description Finite vertical end coordinate.
    */

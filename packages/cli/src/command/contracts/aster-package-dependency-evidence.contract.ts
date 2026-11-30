@@ -7,7 +7,6 @@ import type { AsterPackageDependencyGroup } from "./aster-package-dependency-gro
 export interface AsterPackageDependencyEvidence {
   /** @description Source from which the root packages were selected. */
   readonly source: AsterPackageVersionSourceType;
-
   /** @description Independent root groups in canonical package order. */
   readonly groups: readonly AsterPackageDependencyGroup[];
 }

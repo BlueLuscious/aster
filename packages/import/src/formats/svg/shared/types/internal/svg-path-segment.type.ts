@@ -8,12 +8,10 @@ export type TSvgPathSegment = {
    * @description Exact authored command character.
    */
   readonly authoredCommand: string;
-
   /**
    * @description Canonical lowercase supported command.
    */
   readonly command: TSvgPathCommand;
-
   /**
    * @description Immutable finite parameters retained for the authored command.
    */

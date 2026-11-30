@@ -63,10 +63,10 @@ are linked above; these compatible product-specific additions are not exceptions
 Canonical icon and collection declarations retain their `*.icon.ts` and `*.collection.ts` roles
 under the [catalogue source convention](../tooling/catalogue/index.md#source-convention).
 
-No shared-rule exception is approved by this adoption. Any future exception follows
+The publication guide records the approved [packaged README link exception](publication.md#packaged-readme-links).
+Other exceptions follow
 [Garden's approval boundary](https://github.com/BlueLuscious/garden/blob/master/docs/en/project-rules.md#exceptions)
-and is recorded at its affected Aster owner. Incomplete adoption or an unautomated rule is not an
-approved exception.
+and are recorded at their affected Aster owner.
 
 ### Actual enforcement
 

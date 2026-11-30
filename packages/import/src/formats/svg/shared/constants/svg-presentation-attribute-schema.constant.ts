@@ -123,7 +123,6 @@ export const svgPresentationAttributeSchema = Object.freeze({
          * @description Portable presentation field produced from the source attribute.
          */
         readonly field: keyof IconPresentation;
-
         /**
          * @description Whether structural ancestors may provide the attribute value.
          */
@@ -141,7 +140,6 @@ export const svgPresentationAttributeSchema = Object.freeze({
              * @description Discriminator selecting closed enumeration validation.
              */
             readonly valueKind: typeof svgPresentationValueKinds.enumeration;
-
             /**
              * @description Exact authored values accepted for the portable field.
              */
@@ -152,7 +150,6 @@ export const svgPresentationAttributeSchema = Object.freeze({
              * @description Discriminator selecting finite numeric validation.
              */
             readonly valueKind: typeof svgPresentationValueKinds.number;
-
             /**
              * @description Numeric domain enforced for the portable field.
              */

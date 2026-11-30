@@ -9,17 +9,14 @@ export type TSvgTagLocation = {
    * @description Complete opening-tag span.
    */
   readonly span: SourceSpan;
-
   /**
    * @description Exact opening qualified-name span.
    */
   readonly nameSpan: SourceSpan;
-
   /**
    * @description Located attributes in exact source order.
    */
   readonly attributes: readonly TSvgAttributeLocation[];
-
   /**
    * @description First repeated qualified attribute name when the parser accepted a duplicate.
    */

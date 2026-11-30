@@ -12,22 +12,18 @@ export interface AsterReviewPlan {
    * @description Output representation intended for later deterministic serialisation.
    */
   readonly target: typeof reviewTargets.html;
-
   /**
    * @description Portable value family selected by the command.
    */
   readonly subject: AsterReviewSubjectType;
-
   /**
    * @description Exact catalogue provider that supplied the selected definitions.
    */
   readonly catalogue: string;
-
   /**
    * @description Canonical textual identity selected by the command.
    */
   readonly identity: string;
-
   /**
    * @description Complete immutable technical model for static document serialisation.
    */

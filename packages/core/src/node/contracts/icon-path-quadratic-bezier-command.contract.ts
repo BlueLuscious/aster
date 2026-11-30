@@ -9,12 +9,10 @@ export interface IconPathQuadraticBezierCommand extends IconPoint {
    * @description Discriminator identifying an absolute quadratic Bezier segment.
    */
   readonly kind: typeof iconPathCommandKinds.quadraticBezier;
-
   /**
    * @description Finite horizontal coordinate of the control point.
    */
   readonly controlX: number;
-
   /**
    * @description Finite vertical coordinate of the control point.
    */

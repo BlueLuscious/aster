@@ -11,7 +11,6 @@ export type TCatalogueSelectedIcon = Readonly<{
    * @description Canonical isolated icon definition supplied by the selected catalogue.
    */
   definition: IconDefinition;
-
   /**
    * @description Canonically ordered collection identities retaining the icon.
    */

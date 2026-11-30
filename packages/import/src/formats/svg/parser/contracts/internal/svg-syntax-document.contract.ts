@@ -8,7 +8,6 @@ export interface ISvgSyntaxDocument {
    * @description Canonical logical source identifier.
    */
   readonly sourceId: string;
-
   /**
    * @description Sole parsed SVG root in exact source order.
    */

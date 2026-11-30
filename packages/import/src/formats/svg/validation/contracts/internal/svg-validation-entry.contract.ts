@@ -9,7 +9,6 @@ export interface ISvgValidationEntry {
    * @description Canonical SVG source carrying the independently acquired identity.
    */
   readonly source: ICanonicalSvgSource;
-
   /**
    * @description Complete parser-owned syntax document for the same SVG source.
    */

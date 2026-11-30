@@ -12,12 +12,10 @@ export type DiagnosticResultType<Value> =
        * @description Indicates that a complete accepted output is available.
        */
       readonly successful: true;
-
       /**
        * @description Complete accepted domain output.
        */
       readonly value: Value;
-
       /**
        * @description Deterministically ordered advisory diagnostics.
        */
@@ -28,7 +26,6 @@ export type DiagnosticResultType<Value> =
        * @description Indicates that blocking diagnostics prevented accepted output.
        */
       readonly successful: false;
-
       /**
        * @description Deterministically ordered diagnostics including at least one error.
        */

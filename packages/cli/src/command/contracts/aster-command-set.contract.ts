@@ -13,7 +13,6 @@ export interface AsterCommandSet {
    * @description Stable command-set identity mounted by an external host.
    */
   readonly identity: "aster";
-
   /**
    * @description Canonically ordered immutable command help metadata.
    */

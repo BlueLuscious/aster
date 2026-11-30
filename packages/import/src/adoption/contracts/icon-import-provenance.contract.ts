@@ -8,7 +8,6 @@ export interface IconImportProvenance {
    * @description Exact built-in format that produced the draft.
    */
   readonly format: IconImportFormatType;
-
   /**
    * @description Stable host-owned logical source identifier.
    */

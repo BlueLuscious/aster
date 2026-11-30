@@ -11,37 +11,30 @@ export interface IconMetadata {
    * @description Human-readable icon name for documentation and target inspection.
    */
   readonly displayName: string;
-
   /**
    * @description Optional canonical intrinsic terms for search and discovery.
    */
   readonly tags?: readonly string[];
-
   /**
    * @description Policy controlling geometry in right-to-left rendering.
    */
   readonly rtl: IconRtlPolicyType;
-
   /**
    * @description Resolved icon presentation defaults and override authority.
    */
   readonly presentation: IconPresentationPolicy;
-
   /**
    * @description Effective artwork licence identifier when distribution requires one.
    */
   readonly licence?: string;
-
   /**
    * @description Effective attribution required by the artwork licence.
    */
   readonly attribution?: string;
-
   /**
    * @description Whether consumers should migrate away from this identity.
    */
   readonly deprecated: boolean;
-
   /**
    * @description Complete replacement identity when one has been accepted.
    */

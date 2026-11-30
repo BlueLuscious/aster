@@ -9,10 +9,8 @@ import type {
 export type TAcceptedCatalogueDiscovery = Readonly<{
   /** @description Canonical provider identity. */
   identity: string;
-
   /** @description Canonically ordered accepted icon discovery records. */
   icons: readonly CatalogueDiscoveryIconRecord[];
-
   /** @description Canonically ordered accepted collection discovery records. */
   collections: readonly CatalogueDiscoveryCollectionRecord[];
 }>;

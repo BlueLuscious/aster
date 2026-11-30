@@ -8,12 +8,10 @@ export interface AsterCommandDescriptor {
    * @description Stable command identity used for deterministic dispatch.
    */
   readonly name: AsterCommandNameType;
-
   /**
    * @description Concise command responsibility independent of terminal formatting.
    */
   readonly summary: string;
-
   /**
    * @description Ordered accepted usage forms without the executable prefix.
    */

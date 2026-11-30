@@ -7,7 +7,6 @@ import type { CatalogueDiscoveryIconRecord } from "./catalogue-discovery-icon-re
 export interface CatalogueDiscovery {
   /** @description Icon records that contain no geometry or complete definitions. */
   readonly icons: readonly CatalogueDiscoveryIconRecord[];
-
   /** @description Collection records whose members are represented only by identity. */
   readonly collections: readonly CatalogueDiscoveryCollectionRecord[];
 }

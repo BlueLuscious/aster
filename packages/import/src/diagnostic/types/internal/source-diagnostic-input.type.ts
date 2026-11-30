@@ -9,22 +9,18 @@ export type TSourceDiagnosticInput = {
    * @description Stable code that owns category and severity.
    */
   readonly code: DiagnosticCodeType;
-
   /**
    * @description Stable single-line diagnostic explanation.
    */
   readonly message: string;
-
   /**
    * @description Canonical logical source identifier.
    */
   readonly sourceId: string;
-
   /**
    * @description Exact primary source evidence when available.
    */
   readonly span?: SourceSpan;
-
   /**
    * @description Additional independently located source evidence when required.
    */

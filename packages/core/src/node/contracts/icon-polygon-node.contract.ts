@@ -10,7 +10,6 @@ export interface IconPolygonNode extends IconPresentation {
    * @description Discriminator identifying polygon geometry.
    */
   readonly kind: typeof iconNodeKinds.polygon;
-
   /**
    * @description Ordered sequence containing at least three finite coordinate pairs.
    */

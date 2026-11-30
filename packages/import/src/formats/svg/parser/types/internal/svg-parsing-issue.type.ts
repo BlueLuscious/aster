@@ -8,7 +8,6 @@ export type TSvgParsingIssue = {
    * @description Inclusive zero-based UTF-16 evidence offset.
    */
   readonly startOffset: number;
-
   /**
    * @description Exclusive zero-based UTF-16 evidence offset.
    */
@@ -24,7 +23,6 @@ export type TSvgParsingIssue = {
         | typeof svgParsingIssueKinds.rasterOrEmbeddedElement
         | typeof svgParsingIssueKinds.resourceReference
         | typeof svgParsingIssueKinds.unsupportedElement;
-
       /**
        * @description Exact parser-validated XML name safe for a single-line diagnostic message.
        */

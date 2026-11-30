@@ -9,12 +9,10 @@ export type TSvgValidationIssue = {
    * @description Canonical logical source owning the primary evidence.
    */
   readonly sourceId: string;
-
   /**
    * @description Trustworthy source evidence when available.
    */
   readonly span?: SourceSpan;
-
   /**
    * @description Universal syntax or technical issue family.
    */

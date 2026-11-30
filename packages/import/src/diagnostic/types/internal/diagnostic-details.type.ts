@@ -10,7 +10,6 @@ export type TDiagnosticDetails = {
    * @description Stable machine-readable identifier for the diagnostic family.
    */
   readonly code: DiagnosticCodeType;
-
   /**
    * @description Stable human-readable explanation of the diagnostic.
    */
