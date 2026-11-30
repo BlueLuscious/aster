@@ -95,7 +95,11 @@ manifest is excluded from formatting because its mixed-manual export entries are
 architecture and distribution checks retaining their independent conformance roles.
 Authored source, documentation, lockfiles, generated artefacts and fixtures remain outside this
 formatting boundary. Widening it requires a separately reviewed migration, not a mechanical rewrite.
-In particular, authored TypeScript indentation is not currently checked by this command.
+
+Review indentation and blank-line placement in authored TypeScript and JavaScript manually,
+including spacing between contract properties. Follow
+[Garden's source spacing rules](https://github.com/BlueLuscious/garden/blob/master/docs/en/project-rules.md#source-spacing)
+where automated checks do not cover them.
 
 ## Verification orchestration
 
